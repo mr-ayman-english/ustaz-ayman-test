@@ -113,6 +113,12 @@ footer.sig{
   text-align:center;color:var(--muted);font-size:13px;padding:22px 10px 30px;line-height:1.9;
 }
 footer.sig .name{font-weight:800;color:var(--green-dark);font-size:14px}
+.installbtn{background:var(--gold);color:#1a1a1a;border:none;border-radius:10px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.installbtn:hover{filter:brightness(1.07)}
+.installsteps{font-size:14px;line-height:1.9;color:var(--ink)}
+.installsteps ol{padding-right:20px;margin:6px 0}
+.installsteps b{color:var(--green-dark)}
+.installnote{font-size:12px;color:var(--muted);margin-top:8px}
 /* modal */
 .overlay{
   position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;
@@ -159,6 +165,7 @@ footer.sig .name{font-weight:800;color:var(--green-dark);font-size:14px}
     <div class="sub">استمارة متابعة ورصد الدرجات — اللغة العربية (الصفوف 5-12)</div>
   </div>
   <div class="spacer"></div>
+  <button class="installbtn" id="installBtn">📲 تثبيت التطبيق</button>
   <button class="iconbtn" id="menuBtn" title="القائمة" aria-label="القائمة">☰</button>
 </header>
 <main id="app"></main>
@@ -172,7 +179,7 @@ footer.sig .name{font-weight:800;color:var(--green-dark);font-size:14px}
 <script>
 "use strict";
 const LS_KEY = "ustazAyman.v1";
-const VERSION = "v1";
+const VERSION = "v2";
 
 /* Grade bands per the Arabic assessment document (وثيقة تقويم تعلم الطلبة في مادة اللغة العربية للصفوف 5-12) */
 const BANDS = {
@@ -467,15 +474,66 @@ function importNamesModal(c){
   };
 }
 
+/* ---------- install prompt ---------- */
+let deferredInstall = null;
+window.addEventListener("beforeinstallprompt", e=>{
+  e.preventDefault();
+  deferredInstall = e;
+});
+function isIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
+function isAndroid(){ return /android/i.test(navigator.userAgent); }
+function showInstallHelp(){
+  if (deferredInstall){
+    deferredInstall.prompt();
+    deferredInstall.userChoice.finally(()=>{ deferredInstall = null; });
+    return;
+  }
+  let steps;
+  if (isIOS()){
+    steps = `<p>على آيفون أو آيباد (متصفح سفاري):</p>
+      <ol>
+        <li>افتح هذه الصفحة في متصفح <b>سفاري</b>.</li>
+        <li>اضغط زر <b>المشاركة</b> (المربع الذي بداخله سهم للأعلى).</li>
+        <li>مرّر للأسفل واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
+        <li>اضغط <b>«إضافة»</b>. سيظهر التطبيق على شاشتك الرئيسية ويعمل بدون إنترنت.</li>
+      </ol>
+      <p class="installnote">ملاحظة: التثبيت على آيفون وآيباد يتم من سفاري فقط، وليس من كروم.</p>`;
+  } else if (isAndroid()){
+    steps = `<p>على أندرويد (كروم أو إيدج):</p>
+      <ol>
+        <li>اضغط قائمة <b>⋮</b> في أعلى المتصفح.</li>
+        <li>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
+        <li>اضغط <b>«تثبيت»</b>. سيظهر التطبيق على شاشتك الرئيسية ويعمل بدون إنترنت.</li>
+      </ol>`;
+  } else {
+    steps = `<p>على الكمبيوتر (ويندوز — كروم أو إيدج):</p>
+      <ol>
+        <li>اضغط أيقونة <b>التثبيت</b> (شاشة صغيرة بداخلها سهم) في طرف شريط العنوان، أو افتح قائمة <b>⋮</b>.</li>
+        <li>اختر <b>«تثبيت الأستاذ أيمن»</b> ثم اضغط <b>«تثبيت»</b>.</li>
+      </ol>
+      <p class="installnote">بعد التثبيت يفتح التطبيق في نافذة مستقلة ويعمل بدون إنترنت.</p>`;
+  }
+  showModal(`<h3>📲 تثبيت التطبيق</h3>
+    <div class="installsteps">${steps}</div>
+    <div class="actions"><button class="btn" id="installClose">تم</button></div>`);
+  document.getElementById("installClose").onclick = hideModal;
+}
+document.getElementById("installBtn").onclick = showInstallHelp;
+if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone){
+  document.getElementById("installBtn").style.display = "none";
+}
+
 /* ---------- menu / backup / restore ---------- */
 document.getElementById("menuBtn").onclick = ()=>{
   showModal(`<h3>القائمة</h3>
+    <button class="menuitem" id="mInstall">📲 تثبيت التطبيق</button>
     <button class="menuitem" id="mBackup">💾 نسخة احتياطية (تنزيل ملف)</button>
     <button class="menuitem" id="mRestore">📂 استعادة من نسخة احتياطية</button>
     <div style="padding:12px 6px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)">
-      كل البيانات محفوظة على هذا الجهاز فقط. بعد التثبيت على الشاشة الرئيسية يعمل التطبيق بدون إنترنت.
+      كل البيانات محفوظة على هذا الجهاز فقط.
     </div>
     <div class="versiontag">الأستاذ أيمن — تقويم الطلبة · ${VERSION}</div>`);
+  document.getElementById("mInstall").onclick = showInstallHelp;
   document.getElementById("mBackup").onclick = doBackup;
   document.getElementById("mRestore").onclick = ()=>{
     hideModal();

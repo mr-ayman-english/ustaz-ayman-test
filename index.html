@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d6b4f">
-<title>الأستاذ أيمن — تقويم الطلبة</title>
+<title>الأستاذ — تقويم الطلبة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -161,7 +161,7 @@ footer.sig .name{font-weight:800;color:var(--green-dark);font-size:14px}
 <header class="topbar">
   <div class="logo">أ</div>
   <div>
-    <h1>الأستاذ أيمن</h1>
+    <h1>الأستاذ</h1>
     <div class="sub">استمارة متابعة ورصد الدرجات — اللغة العربية (الصفوف 5-12)</div>
   </div>
   <div class="spacer"></div>
@@ -171,7 +171,7 @@ footer.sig .name{font-weight:800;color:var(--green-dark);font-size:14px}
 <main id="app"></main>
 <footer class="sig">
   بيانات الطلاب محفوظة على جهازك فقط، ولا تُرفع إلى أي خادم.<br>
-  <span class="name">مع تحيات الأستاذ أيمن</span>
+  <span class="name">مع تحيات الأستاذ</span>
 </footer>
 
 <div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
@@ -179,7 +179,7 @@ footer.sig .name{font-weight:800;color:var(--green-dark);font-size:14px}
 <script>
 "use strict";
 const LS_KEY = "ustazAyman.v1";
-const VERSION = "v2";
+const VERSION = "v3";
 
 /* Grade bands per the Arabic assessment document (وثيقة تقويم تعلم الطلبة في مادة اللغة العربية للصفوف 5-12) */
 const BANDS = {
@@ -509,7 +509,7 @@ function showInstallHelp(){
     steps = `<p>على الكمبيوتر (ويندوز — كروم أو إيدج):</p>
       <ol>
         <li>اضغط أيقونة <b>التثبيت</b> (شاشة صغيرة بداخلها سهم) في طرف شريط العنوان، أو افتح قائمة <b>⋮</b>.</li>
-        <li>اختر <b>«تثبيت الأستاذ أيمن»</b> ثم اضغط <b>«تثبيت»</b>.</li>
+        <li>اختر <b>«تثبيت الأستاذ»</b> ثم اضغط <b>«تثبيت»</b>.</li>
       </ol>
       <p class="installnote">بعد التثبيت يفتح التطبيق في نافذة مستقلة ويعمل بدون إنترنت.</p>`;
   }
@@ -532,7 +532,7 @@ document.getElementById("menuBtn").onclick = ()=>{
     <div style="padding:12px 6px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)">
       كل البيانات محفوظة على هذا الجهاز فقط.
     </div>
-    <div class="versiontag">الأستاذ أيمن — تقويم الطلبة · ${VERSION}</div>`);
+    <div class="versiontag">الأستاذ — تقويم الطلبة · ${VERSION}</div>`);
   document.getElementById("mInstall").onclick = showInstallHelp;
   document.getElementById("mBackup").onclick = doBackup;
   document.getElementById("mRestore").onclick = ()=>{
@@ -550,7 +550,7 @@ function doBackup(){
   const d = new Date();
   const pad = n=>String(n).padStart(2,"0");
   a.href = URL.createObjectURL(blob);
-  a.download = `نسخة احتياطية - الأستاذ أيمن - ${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.txt`;
+  a.download = `نسخة احتياطية - الأستاذ - ${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.txt`;
   a.click();
   URL.revokeObjectURL(a.href);
   state.lastBackup = Date.now(); save(); hideModal(); render();

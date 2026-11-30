@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d6b4f">
+<title>الأستاذ أيمن — تقويم الطلبة</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{
+  --green:#0d6b4f; --green-dark:#0a553f; --green-light:#e7f4ef;
+  --gold:#c9a227; --ink:#1d2b26; --muted:#5d6f68;
+  --line:#d5e2dc; --danger:#b3382e; --danger-bg:#fdecea;
+  --card:#ffffff; --bg:#f2f7f4;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Cairo","Tajawal","Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--ink); min-height:100vh;
+}
+header.topbar{
+  background:linear-gradient(135deg,var(--green),var(--green-dark));
+  color:#fff; padding:14px 16px; display:flex; align-items:center; gap:12px;
+  position:sticky; top:0; z-index:20; box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+.topbar .logo{
+  width:42px;height:42px;border-radius:12px;background:#fff;color:var(--green);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;
+  flex:0 0 auto;
+}
+.topbar h1{font-size:20px;margin:0;font-weight:800}
+.topbar .sub{font-size:12px;opacity:.85;margin-top:2px}
+.topbar .spacer{flex:1}
+main{max-width:1100px;margin:0 auto;padding:16px 12px 90px}
+button{font-family:inherit;cursor:pointer}
+.btn{
+  border:none;border-radius:10px;padding:10px 16px;font-size:15px;font-weight:700;
+  background:var(--green);color:#fff;
+}
+.btn:hover{background:var(--green-dark)}
+.btn.ghost{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+.btn.ghost:hover{background:var(--green-light)}
+.btn.danger{background:#fff;color:var(--danger);border:1.5px solid var(--danger)}
+.btn.danger:hover{background:var(--danger-bg)}
+.btn.small{padding:6px 10px;font-size:13px;border-radius:8px}
+.iconbtn{
+  background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:10px;
+  width:42px;height:42px;font-size:20px;display:flex;align-items:center;justify-content:center;
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(13,107,79,.06);
+}
+.card h2{margin:0 0 12px;font-size:17px;color:var(--green-dark)}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+input[type=text],input[type=number],select,textarea{
+  width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;
+  font-family:inherit;font-size:15px;background:#fff;color:var(--ink);
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.classcard{display:flex;align-items:center;gap:12px}
+.classcard .info{flex:1}
+.classcard .name{font-size:17px;font-weight:800;color:var(--green-dark)}
+.classcard .meta{font-size:13px;color:var(--muted);margin-top:3px}
+.empty{
+  text-align:center;color:var(--muted);padding:50px 20px;font-size:15px;line-height:2;
+}
+.empty .big{font-size:44px}
+/* register */
+.reghead{display:grid;grid-template-columns:repeat(2,1fr);gap:0 12px}
+@media(min-width:700px){.reghead{grid-template-columns:repeat(4,1fr)}}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table.reg{border-collapse:collapse;width:100%;min-width:820px;font-size:14px}
+table.reg th,table.reg td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+table.reg thead th{
+  background:var(--green);color:#fff;font-size:13px;padding:8px 6px;font-weight:700;
+}
+table.reg thead tr.maxrow th{background:var(--green-dark);font-weight:400;font-size:12px;padding:4px 6px}
+table.reg td.num{font-weight:700}
+td.idx{color:var(--muted);font-size:13px;width:34px}
+td.namecell{min-width:170px;text-align:right}
+td input.mark{
+  width:52px;padding:6px 4px;border:1px solid transparent;border-radius:6px;
+  text-align:center;font-size:14px;font-family:inherit;background:transparent;
+}
+td input.mark:hover{border-color:var(--line)}
+td input.mark:focus{border-color:var(--green);background:#fff}
+td input.mark.over{background:var(--danger-bg);color:var(--danger);border-color:var(--danger);font-weight:700}
+td input.namein{border:1px solid transparent;background:transparent;font-family:inherit;font-size:14px;padding:6px 4px;width:100%;text-align:right}
+td input.namein:hover{border-color:var(--line)}
+td input.namein:focus{border-color:var(--green);background:#fff}
+tr.totalrow td{background:var(--green-light)}
+.level{font-weight:800;font-size:16px}
+.level.a{color:var(--green)} .level.b{color:#2e7d32} .level.c{color:#c9a227}
+.level.d{color:#e07b39} .level.e{color:var(--danger)}
+.rowdel{color:var(--danger);background:none;border:none;font-size:16px;padding:4px}
+.warnbar{
+  background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger);
+  border-radius:10px;padding:10px 14px;font-size:14px;font-weight:700;margin-bottom:12px;display:none;
+}
+.backupnote{
+  background:#fff8e1;border:1px solid var(--gold);color:#7a6210;border-radius:10px;
+  padding:10px 14px;font-size:14px;margin-bottom:12px;display:none;
+}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+footer.sig{
+  text-align:center;color:var(--muted);font-size:13px;padding:22px 10px 30px;line-height:1.9;
+}
+footer.sig .name{font-weight:800;color:var(--green-dark);font-size:14px}
+/* modal */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;
+  align-items:center;justify-content:center;z-index:50;padding:16px;
+}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:16px;padding:20px;max-width:480px;width:100%;max-height:85vh;overflow:auto}
+.modal h3{margin:0 0 12px;color:var(--green-dark);font-size:17px}
+.modal .actions{display:flex;gap:8px;justify-content:flex-start;margin-top:14px}
+.menuitem{
+  display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;
+  padding:12px 6px;font-size:15px;text-align:right;border-bottom:1px solid var(--line);
+}
+.menuitem:hover{background:var(--green-light)}
+.versiontag{font-size:12px;color:var(--muted);text-align:center;padding-top:10px}
+/* print */
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body{background:#fff}
+  header.topbar,.toolbar,.no-print,footer.sig,.warnbar,.backupnote{display:none!important}
+  main{padding:0;max-width:none}
+  .card{box-shadow:none;border:none;padding:0;margin:0}
+  .tablewrap{overflow:visible;border:none;border-radius:0}
+  table.reg{min-width:0;font-size:11px}
+  table.reg th,table.reg td{border:1px solid #000;padding:3px 4px}
+  table.reg thead th{background:#eee!important;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  table.reg thead tr.maxrow th{background:#ddd!important}
+  td input.mark,td input.namein{border:none;background:none;font-size:11px;padding:2px}
+  .printhead{display:block!important}
+  .printhead.foot{display:flex!important;justify-content:space-between}
+  tr.totalrow td{background:#f5f5f5!important}
+}
+.printhead{display:none;text-align:center;margin-bottom:8px}
+.printhead h1{font-size:16px;margin:0 0 6px}
+.printhead .meta{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;gap:10px;flex-wrap:wrap}
+.printhead .foot{display:flex;justify-content:space-between;font-size:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">أ</div>
+  <div>
+    <h1>الأستاذ أيمن</h1>
+    <div class="sub">استمارة متابعة ورصد الدرجات — اللغة العربية (الصفوف 5-12)</div>
+  </div>
+  <div class="spacer"></div>
+  <button class="iconbtn" id="menuBtn" title="القائمة" aria-label="القائمة">☰</button>
+</header>
+<main id="app"></main>
+<footer class="sig">
+  بيانات الطلاب محفوظة على جهازك فقط، ولا تُرفع إلى أي خادم.<br>
+  <span class="name">مع تحيات الأستاذ أيمن</span>
+</footer>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+
+<script>
+"use strict";
+const LS_KEY = "ustazAyman.v1";
+const VERSION = "v1";
+
+/* Grade bands per the Arabic assessment document (وثيقة تقويم تعلم الطلبة في مادة اللغة العربية للصفوف 5-12) */
+const BANDS = {
+  b59: {
+    label: "الصفوف 5-9",
+    cols: [["hw","الواجبات المنزلية",5],["oral","العرض الشفوي",10],["tasmi3","الملاحظة (التسميع)",5],
+           ["q1","الأول",15],["q2","الثاني",15],["expr","التعبير الكتابي",10]],
+    subMax:60, examMax:40,
+    formTitle:"استمارة متابعة ورصد الدرجات لأداء الطالب في الصفوف (9-5)"
+  },
+  b1011: {
+    label: "الصفان 10-11",
+    cols: [["hw","الواجبات المنزلية",5],["oral","العرض الشفوي",10],
+           ["q1","الأول",10],["q2","الثاني",10],["expr","التعبير الكتابي",5]],
+    subMax:40, examMax:60,
+    formTitle:"استمارة تقويم الطلبة للصفوف من 10-11"
+  },
+  b12: {
+    label: "الصف 12",
+    cols: [["oral","العرض الشفوي",5],
+           ["q1","الأول",10],["q2","الثاني",10],["expr","التعبير الكتابي",5]],
+    subMax:30, examMax:70,
+    formTitle:"استمارة متابعة ورصد الدرجات لأداء الطالب في الصف (12)"
+  }
+};
+function detectBand(gradeStr){
+  const m = String(gradeStr).match(/\d+/);
+  if(!m) return "b1011";
+  const g = parseInt(m[0],10);
+  if(g>=5 && g<=9) return "b59";
+  if(g===12) return "b12";
+  return "b1011";
+}
+function bandOf(c){ return BANDS[c.band] || BANDS.b1011; }
+
+let state = load();
+let view = {screen:"home", classId:null};
+
+function load(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){ const s = JSON.parse(raw); if(s && Array.isArray(s.classes)) return s; }
+  }catch(e){}
+  return {classes:[], lastBackup:0};
+}
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function num(v){ const n = parseFloat(v); return isNaN(n) ? null : n; }
+function fmt(v){ return v==null ? "" : (Number.isInteger(v) ? String(v) : String(Math.round(v*100)/100)); }
+
+function subtotal(c, st){
+  let s=0, any=false;
+  for(const [k,,] of bandOf(c).cols){ const v=num(st[k]); if(v!=null){s+=v;any=true;} }
+  return any?s:null;
+}
+function total(c, st){
+  const sub=subtotal(c,st); const ex=num(st.exam);
+  if(sub==null && ex==null) return null;
+  return (sub||0)+(ex||0);
+}
+function level(t){
+  if(t==null) return ["",""];
+  if(t>=90) return ["أ","a"];
+  if(t>=80) return ["ب","b"];
+  if(t>=70) return ["ج","c"];
+  if(t>=50) return ["د","d"];
+  return ["هـ","e"];
+}
+function getClass(id){ return state.classes.find(c=>c.id===id); }
+function newStudent(name){
+  return {id:uid(), name, hw:null, oral:null, tasmi3:null, q1:null, q2:null, expr:null, exam:null};
+}
+
+/* ---------- render ---------- */
+const app = document.getElementById("app");
+
+function render(){
+  if(view.screen==="home") renderHome();
+  else renderClass();
+  updateBackupNote();
+}
+
+function renderHome(){
+  let html = `<div class="backupnote" id="backupNote">💡 مرّ أكثر من ٣ أيام بدون نسخة احتياطية. من القائمة ☰ اختر «نسخة احتياطية» للحفاظ على بياناتك.</div>`;
+  html += `<div class="card"><h2>➕ فصل جديد</h2>
+    <div class="grid2">
+      <div><label class="f">الصف</label><input type="text" id="ncGrade" placeholder="مثال: 10/1"></div>
+      <div><label class="f">المادة</label><input type="text" id="ncSubject" value="اللغة العربية"></div>
+      <div><label class="f">العام الدراسي</label><input type="text" id="ncYear" value="2026/2027"></div>
+      <div><label class="f">الفصل الدراسي</label><select id="ncSemester"><option>الأول</option><option>الثاني</option></select></div>
+    </div>
+    <label class="f">الفئة (تُحدد تلقائيًا من رقم الصف، وتختلف الأعمدة والدرجات باختلافها)</label>
+    <select id="ncBand">
+      <option value="b59">الصفوف 5-9 — أعمال 60 + امتحان 40</option>
+      <option value="b1011" selected>الصفان 10-11 — أعمال 40 + امتحان 60</option>
+      <option value="b12">الصف 12 — أعمال 30 + امتحان 70</option>
+    </select>
+    <div style="margin-top:14px"><button class="btn" id="addClassBtn">إضافة الفصل</button></div>
+  </div>`;
+  if(state.classes.length===0){
+    html += `<div class="empty"><div class="big">📋</div>لا توجد فصول بعد.<br>أضف فصلك الأول من الأعلى، ثم أضف الطلاب وسجّل درجاتهم.</div>`;
+  } else {
+    for(const c of state.classes){
+      html += `<div class="card classcard">
+        <div class="info">
+          <div class="name">الصف ${esc(c.grade)} — ${esc(c.subject)}</div>
+          <div class="meta">${bandOf(c).label} · العام ${esc(c.year)} · الفصل ${esc(c.semester)} · ${c.students.length} طالب</div>
+        </div>
+        <button class="btn small" data-open="${c.id}">فتح</button>
+        <button class="btn danger small" data-delclass="${c.id}">حذف</button>
+      </div>`;
+    }
+  }
+  app.innerHTML = html;
+  const gradeInp = document.getElementById("ncGrade");
+  gradeInp.addEventListener("input", ()=>{ document.getElementById("ncBand").value = detectBand(gradeInp.value); });
+  document.getElementById("addClassBtn").onclick = ()=>{
+    const grade = gradeInp.value.trim();
+    if(!grade){ alert("اكتب الصف أولاً (مثال: 10/1)"); return; }
+    const c = {
+      id: uid(),
+      grade,
+      band: document.getElementById("ncBand").value,
+      subject: document.getElementById("ncSubject").value.trim() || "اللغة العربية",
+      year: document.getElementById("ncYear").value.trim() || "2026/2027",
+      semester: document.getElementById("ncSemester").value,
+      students: []
+    };
+    state.classes.push(c); save();
+    view = {screen:"class", classId:c.id}; render();
+  };
+  app.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{ view={screen:"class",classId:b.dataset.open}; render(); });
+  app.querySelectorAll("[data-delclass]").forEach(b=>b.onclick=()=>{
+    const c = getClass(b.dataset.delclass);
+    if(confirm(`حذف فصل «الصف ${c.grade}» وكل درجاته؟ لا يمكن التراجع.`)){
+      state.classes = state.classes.filter(x=>x.id!==c.id); save(); render();
+    }
+  });
+}
+
+function renderClass(){
+  const c = getClass(view.classId);
+  if(!c){ view={screen:"home",classId:null}; render(); return; }
+  const band = bandOf(c);
+  const cols = band.cols;
+  const qCount = cols.filter(([k])=>k==="q1"||k==="q2").length;
+  const nDataCols = 2 + cols.length + 4 + 1; // idx+name+marks+sub+exam+total+level+del
+
+  let html = `<div class="toolbar no-print">
+    <button class="btn ghost small" id="backBtn">→ الفصول</button>
+    <button class="btn small" id="excelBtn">تصدير Excel</button>
+    <button class="btn ghost small" id="printBtn">🖨 طباعة</button>
+    <button class="btn ghost small" id="importBtn">استيراد أسماء</button>
+  </div>
+  <div class="warnbar" id="warnBar">⚠ توجد درجات أكبر من الدرجة العظمى لعمودها — راجع الخلايا الحمراء.</div>
+  <div class="printhead">
+    <h1>${esc(band.formTitle)}</h1>
+    <div class="meta">
+      <span>الصف: ${esc(c.grade)}</span>
+      <span>العام الدراسي: ${esc(c.year)}</span>
+      <span>الفصل الدراسي: ${esc(c.semester)}</span>
+      <span>المادة: ${esc(c.subject)}</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="reghead no-print">
+      <div><label class="f">الصف</label><input type="text" id="hGrade" value="${esc(c.grade)}"></div>
+      <div><label class="f">العام الدراسي</label><input type="text" id="hYear" value="${esc(c.year)}"></div>
+      <div><label class="f">الفصل الدراسي</label><select id="hSemester"><option ${c.semester==="الأول"?"selected":""}>الأول</option><option ${c.semester==="الثاني"?"selected":""}>الثاني</option></select></div>
+      <div><label class="f">المادة</label><input type="text" id="hSubject" value="${esc(c.subject)}"></div>
+    </div>
+    <div style="font-size:13px;color:var(--muted);margin-top:8px" class="no-print">${band.label}: أعمال الفصل ${band.subMax} + الامتحان النهائي ${band.examMax} = 100</div>
+    <div class="tablewrap" style="margin-top:10px">
+    <table class="reg">
+      <thead>
+        <tr>
+          <th rowspan="2">م</th><th rowspan="2">اسم الطالب</th>`;
+  for(const [k,label,mx] of cols){
+    if(k==="q1") html += `<th colspan="${qCount}">الاختبارات القصيرة</th>`;
+    else if(k==="q2") continue;
+    else html += `<th rowspan="2">${label.replace(" ","<br>")}</th>`;
+  }
+  html += `<th rowspan="2">المجموع<br>(${band.subMax})</th><th rowspan="2">الامتحان<br>النهائي (${band.examMax})</th>
+          <th rowspan="2">المجموع<br>الكلي (100)</th><th rowspan="2">المستوى</th>
+          <th rowspan="2" class="no-print"></th>
+        </tr>
+        <tr>`;
+  for(const [k,,mx] of cols){ if(k==="q1"||k==="q2") html += `<th>${k==="q1"?"الأول":"الثاني"}</th>`; }
+  html += `</tr>
+        <tr class="maxrow"><th></th><th>الدرجة العظمى ←</th>`;
+  for(const [k,,mx] of cols) html += `<th>${mx}</th>`;
+  html += `<th>${band.subMax}</th><th>${band.examMax}</th><th>100</th><th></th><th class="no-print"></th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    </div>
+    <div style="margin-top:12px" class="no-print">
+      <input type="text" id="newName" placeholder="اسم طالب جديد…" style="max-width:280px;display:inline-block;vertical-align:middle">
+      <button class="btn small" id="addStBtn" style="vertical-align:middle">إضافة</button>
+    </div>
+    <div class="printhead foot"><span>معلم المادة:</span><span>المعلم الأول:</span></div>
+  </div>`;
+  app.innerHTML = html;
+  const tbody = document.getElementById("rows");
+  c.students.forEach((st,i)=>{
+    const tr = document.createElement("tr");
+    const sub = subtotal(c,st), tot = total(c,st), [lv,lc] = level(tot);
+    let cells = `<td class="idx">${i+1}</td>
+      <td class="namecell"><input class="namein" data-s="${st.id}" data-k="name" value="${esc(st.name)}"></td>`;
+    for(const [k,,mx] of cols){
+      const v = num(st[k]);
+      cells += `<td><input class="mark${v!=null&&v>mx?" over":""}" type="number" min="0" step="0.5" data-s="${st.id}" data-k="${k}" value="${st[k]??""}"></td>`;
+    }
+    const exv = num(st.exam);
+    cells += `<td class="num">${fmt(sub)}</td>
+      <td><input class="mark${exv!=null&&exv>band.examMax?" over":""}" type="number" min="0" step="0.5" data-s="${st.id}" data-k="exam" value="${st.exam??""}"></td>
+      <td class="num">${fmt(tot)}</td>
+      <td class="level ${lc}">${lv}</td>
+      <td class="no-print"><button class="rowdel" data-del="${st.id}" title="حذف الطالب">✕</button></td>`;
+    tr.innerHTML = cells;
+    tbody.appendChild(tr);
+  });
+  if(c.students.length===0){
+    tbody.innerHTML = `<tr><td colspan="${nDataCols}" style="padding:26px;color:var(--muted)">لا يوجد طلاب بعد — أضف طالباً من الأسفل أو استورد قائمة أسماء.</td></tr>`;
+  }
+  // events
+  document.getElementById("backBtn").onclick = ()=>{ view={screen:"home",classId:null}; render(); };
+  document.getElementById("excelBtn").onclick = ()=>exportExcel(c);
+  document.getElementById("printBtn").onclick = ()=>window.print();
+  document.getElementById("importBtn").onclick = ()=>importNamesModal(c);
+  document.getElementById("addStBtn").onclick = addStudent;
+  document.getElementById("newName").addEventListener("keydown", e=>{ if(e.key==="Enter") addStudent(); });
+  function addStudent(){
+    const inp = document.getElementById("newName");
+    const name = inp.value.trim();
+    if(!name) return;
+    c.students.push(newStudent(name));
+    save(); render();
+    setTimeout(()=>{ const el=document.getElementById("newName"); if(el) el.focus(); },0);
+  }
+  [["hGrade","grade"],["hYear","year"],["hSubject","subject"]].forEach(([id,k])=>{
+    document.getElementById(id).onchange = e=>{ c[k]=e.target.value.trim(); save(); };
+  });
+  document.getElementById("hSemester").onchange = e=>{ c.semester=e.target.value; save(); };
+  tbody.querySelectorAll("input").forEach(inp=>{
+    inp.onchange = ()=>{
+      const st = c.students.find(s=>s.id===inp.dataset.s);
+      if(!st) return;
+      const k = inp.dataset.k;
+      if(k==="name"){ st.name = inp.value.trim(); }
+      else {
+        const v = inp.value.trim();
+        st[k] = v==="" ? null : num(v);
+      }
+      save(); render();
+    };
+  });
+  tbody.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+    const st = c.students.find(s=>s.id===b.dataset.del);
+    if(confirm(`حذف الطالب «${st.name}»؟`)){
+      c.students = c.students.filter(s=>s.id!==st.id); save(); render();
+    }
+  });
+  // over-max warning bar
+  const over = tbody.querySelectorAll("input.over").length>0;
+  document.getElementById("warnBar").style.display = over ? "block" : "none";
+}
+
+function updateBackupNote(){
+  const el = document.getElementById("backupNote");
+  if(!el) return;
+  const threeDays = 3*24*3600*1000;
+  const hasData = state.classes.some(c=>c.students.length>0);
+  el.style.display = (hasData && Date.now()-(state.lastBackup||0) > threeDays) ? "block" : "none";
+}
+
+/* ---------- import names ---------- */
+function importNamesModal(c){
+  showModal(`<h3>استيراد قائمة أسماء</h3>
+    <p style="font-size:14px;color:var(--muted)">الصق الأسماء هنا، اسمًا واحدًا في كل سطر (يمكن نسخها من Excel).</p>
+    <textarea id="impNames" rows="9" placeholder="أحمد محمد\nخالد سالم\n..."></textarea>
+    <div class="actions">
+      <button class="btn" id="impGo">استيراد</button>
+      <button class="btn ghost" id="impCancel">إلغاء</button>
+    </div>`);
+  document.getElementById("impCancel").onclick = hideModal;
+  document.getElementById("impGo").onclick = ()=>{
+    const lines = document.getElementById("impNames").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    for(const name of lines){ c.students.push(newStudent(name)); }
+    save(); hideModal(); render();
+  };
+}
+
+/* ---------- menu / backup / restore ---------- */
+document.getElementById("menuBtn").onclick = ()=>{
+  showModal(`<h3>القائمة</h3>
+    <button class="menuitem" id="mBackup">💾 نسخة احتياطية (تنزيل ملف)</button>
+    <button class="menuitem" id="mRestore">📂 استعادة من نسخة احتياطية</button>
+    <div style="padding:12px 6px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)">
+      كل البيانات محفوظة على هذا الجهاز فقط. بعد التثبيت على الشاشة الرئيسية يعمل التطبيق بدون إنترنت.
+    </div>
+    <div class="versiontag">الأستاذ أيمن — تقويم الطلبة · ${VERSION}</div>`);
+  document.getElementById("mBackup").onclick = doBackup;
+  document.getElementById("mRestore").onclick = ()=>{
+    hideModal();
+    const inp = document.createElement("input");
+    inp.type = "file"; inp.accept = ".txt,.json,text/plain,application/json";
+    inp.onchange = ()=>{ if(inp.files[0]) readRestore(inp.files[0]); };
+    inp.click();
+  };
+};
+
+function doBackup(){
+  const blob = new Blob([JSON.stringify(state,null,1)], {type:"text/plain;charset=utf-8"});
+  const a = document.createElement("a");
+  const d = new Date();
+  const pad = n=>String(n).padStart(2,"0");
+  a.href = URL.createObjectURL(blob);
+  a.download = `نسخة احتياطية - الأستاذ أيمن - ${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.txt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  state.lastBackup = Date.now(); save(); hideModal(); render();
+}
+
+function readRestore(file){
+  const r = new FileReader();
+  r.onload = ()=>{
+    try{
+      const s = JSON.parse(r.result);
+      if(!s || !Array.isArray(s.classes)) throw 0;
+      if(confirm("سيتم استبدال كل البيانات الحالية بالنسخة الاحتياطية. متابعة؟")){
+        state = s; save(); view={screen:"home",classId:null}; render();
+        alert("تمت الاستعادة بنجاح.");
+      }
+    }catch(e){ alert("الملف غير صالح — اختر ملف نسخة احتياطية من التطبيق."); }
+  };
+  r.readAsText(file);
+}
+
+function showModal(html){
+  document.getElementById("modal").innerHTML = html;
+  document.getElementById("overlay").classList.add("open");
+}
+function hideModal(){ document.getElementById("overlay").classList.remove("open"); }
+document.getElementById("overlay").addEventListener("click", e=>{
+  if(e.target.id==="overlay") hideModal();
+});
+
+/* ---------- Excel export (real .xlsx, no libraries) ---------- */
+const CRC_TABLE = (()=>{ const t=[]; for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;} return t; })();
+function crc32(u8){ let c=0xFFFFFFFF; for(let i=0;i<u8.length;i++) c = CRC_TABLE[(c^u8[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+function strToU8(s){ return new TextEncoder().encode(s); }
+function zipStore(files){
+  const chunks=[], central=[]; let offset=0;
+  const u16=v=>new Uint8Array([v&255,(v>>>8)&255]);
+  const u32=v=>new Uint8Array([v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255]);
+  for(const f of files){
+    const nameU8=strToU8(f.name), data=f.data, crc=crc32(data);
+    const head=[u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(nameU8.length),u16(0),nameU8];
+    for(const h of head) chunks.push(h);
+    chunks.push(data);
+    central.push({nameU8,crc,size:data.length,offset});
+    offset += head.reduce((a,b)=>a+b.length,0)+data.length;
+  }
+  const cdStart=offset;
+  for(const c of central){
+    const rec=[u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(c.crc),u32(c.size),u32(c.size),u16(c.nameU8.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(c.offset),c.nameU8];
+    for(const r of rec) chunks.push(r);
+    offset += rec.reduce((a,b)=>a+b.length,0);
+  }
+  const cdSize=offset-cdStart;
+  chunks.push(u32(0x06054b50),u16(0),u16(0),u16(central.length),u16(central.length),u32(cdSize),u32(cdStart),u16(0));
+  return new Blob(chunks,{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+function colName(i){ let s=""; i++; while(i>0){ const m=(i-1)%26; s=String.fromCharCode(65+m)+s; i=(i-1-m)/26; } return s; }
+function xesc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function cellStr(ref,v,style){ return `<c r="${ref}" t="inlineStr" s="${style}"><is><t xml:space="preserve">${xesc(v)}</t></is></c>`; }
+function cellNum(ref,v,style){ return `<c r="${ref}" s="${style}"><v>${v}</v></c>`; }
+function cellF(ref,f,style){ return `<c r="${ref}" s="${style}"><f>${xesc(f)}</f></c>`; }
+function rowXml(r,cells,ht){ return `<row r="${r}"${ht?` ht="${ht}" customHeight="1"`:""}>${cells.join("")}</row>`; }
+
+function exportExcel(c){
+  const S={title:1,head:2,center:3,name:4,label:5,value:6};
+  const band = bandOf(c);
+  const cols = band.cols;
+  const safeGrade = String(c.grade).replace(/[\\/\?\*\[\]:]/g,"-");
+  const sheetName = ("تقويم "+safeGrade).slice(0,31);
+
+  // layout: A=م, B=اسم, C.. marks, then subtotal, exam, total, level
+  const nM = cols.length;
+  const subI = 2+nM, exI = 3+nM, totI = 4+nM, lvI = 5+nM;
+  const subL = colName(subI), exL = colName(exI), totL = colName(totI), lvL = colName(lvI);
+  const qIdx = cols.map(([k],i)=>k==="q1"||k==="q2"?i:-1).filter(i=>i>=0);
+  const q1L = colName(2+qIdx[0]), q2L = colName(2+qIdx[qIdx.length-1]);
+
+  const merges=["J1:K1","J2:K2","J3:K3","J4:K4",`B1:${subL}4`,"A5:A6","B5:B6",`${q1L}5:${q2L}5`];
+
+  const rows=[];
+  rows.push(rowXml(1,[cellStr("B1",band.formTitle,S.title),cellStr("I1","الصف",S.label),cellStr("J1",c.grade,S.value)],24));
+  rows.push(rowXml(2,[cellStr("I2","العام الدراسي",S.label),cellStr("J2",c.year,S.value)],18));
+  rows.push(rowXml(3,[cellStr("I3","الفصل الدراسي",S.label),cellStr("J3",c.semester,S.value)],18));
+  rows.push(rowXml(4,[cellStr("I4","المادة",S.label),cellStr("J4",c.subject,S.value)],18));
+
+  // header row 5
+  const h5=[cellStr("A5","م",S.head),cellStr("B5","اسم الطالب",S.head)];
+  for(let i=0;i<nM;i++){
+    const [k,label] = cols[i];
+    const L=colName(2+i);
+    if(k==="q1") h5.push(cellStr(`${L}5`,"الاختبارات القصيرة",S.head));
+    else if(k==="q2") continue;
+    else h5.push(cellStr(`${L}5`,label,S.head));
+  }
+  h5.push(cellStr(`${subL}5`,"المجموع",S.head),cellStr(`${exL}5`,"الامتحان النهائي",S.head),
+          cellStr(`${totL}5`,"المجموع الكلي",S.head),cellStr(`${lvL}5`,"المستوى",S.head));
+  rows.push(rowXml(5,h5,30));
+
+  // max row 6
+  const h6=[];
+  for(let i=0;i<nM;i++){ h6.push(cellNum(`${colName(2+i)}6`,cols[i][2],S.head)); }
+  h6.push(cellNum(`${subL}6`,band.subMax,S.head),cellNum(`${exL}6`,band.examMax,S.head),cellNum(`${totL}6`,100,S.head));
+  rows.push(rowXml(6,h6,16));
+
+  let r=7;
+  c.students.forEach((st,i)=>{
+    const cells=[cellNum("A"+r,i+1,S.center),cellStr("B"+r,st.name,S.name)];
+    for(let j=0;j<nM;j++){
+      const [k] = cols[j];
+      const L = colName(2+j);
+      const v = num(st[k]);
+      cells.push(v!=null ? cellNum(L+r,v,S.center) : `<c r="${L+r}" s="${S.center}"/>`);
+    }
+    cells.push(cellF(subL+r,`SUM(C${r}:${colName(1+nM)}${r})`,S.center));
+    const ex=num(st.exam);
+    cells.push(ex!=null ? cellNum(exL+r,ex,S.center) : `<c r="${exL+r}" s="${S.center}"/>`);
+    cells.push(cellF(totL+r,`SUM(${subL}${r}:${exL}${r})`,S.center));
+    cells.push(cellF(lvL+r,`IF(${totL}${r}>=90,"أ",IF(${totL}${r}>=80,"ب",IF(${totL}${r}>=70,"ج",IF(${totL}${r}>=50,"د","هـ"))))`,S.center));
+    rows.push(rowXml(r,cells,18));
+    r++;
+  });
+  const foot=r+1;
+  rows.push(rowXml(foot,[cellStr("B"+foot,"معلم المادة:",S.label),cellStr("C"+foot,"المعلم الأول:",S.label)],18));
+
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<sheetViews><sheetView rightToLeft="1" workbookViewId="0"/></sheetViews>
+<sheetFormatPr defaultRowHeight="18"/>
+<cols>
+<col min="1" max="1" width="6" customWidth="1"/><col min="2" max="2" width="30" customWidth="1"/>
+<col min="3" max="${2+nM}" width="13" customWidth="1"/><col min="${3+nM}" max="${6+nM}" width="11" customWidth="1"/>
+</cols>
+<sheetData>${rows.join("")}</sheetData>
+<mergeCells count="${merges.length}">${merges.map(m=>`<mergeCell ref="${m}"/>`).join("")}</mergeCells>
+<pageSetup orientation="landscape" paperSize="9"/>
+</worksheet>`;
+
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="3">
+<font><sz val="11"/><name val="Calibri"/></font>
+<font><b/><sz val="11"/><name val="Calibri"/></font>
+<font><b/><sz val="16"/><name val="Calibri"/></font>
+</fonts>
+<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDDEBF7"/><bgColor indexed="64"/></patternFill></fill></fills>
+<borders count="2"><border/><border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/></border></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="7">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyAlignment="1" applyFill="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+</cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+</styleSheet>`;
+
+  const workbook=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheets><sheet name="${xesc(sheetName)}" sheetId="1" r:id="rId1"/></sheets>
+</workbook>`;
+  const wbRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+  const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+  const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`;
+
+  const blob = zipStore([
+    {name:"[Content_Types].xml",data:strToU8(ct)},
+    {name:"_rels/.rels",data:strToU8(rels)},
+    {name:"xl/workbook.xml",data:strToU8(workbook)},
+    {name:"xl/_rels/workbook.xml.rels",data:strToU8(wbRels)},
+    {name:"xl/worksheets/sheet1.xml",data:strToU8(sheet)},
+    {name:"xl/styles.xml",data:strToU8(styles)},
+  ]);
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=`استمارة تقويم - ${safeGrade}.xlsx`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ---------- service worker ---------- */
+if("serviceWorker" in navigator){
+  window.addEventListener("load", ()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+
+render();
+</script>
+</body>
+</html>
